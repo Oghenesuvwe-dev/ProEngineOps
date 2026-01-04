@@ -1,0 +1,25 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: proengineops-deploy
+  namespace: proengineops
+spec:
+  interval: 5m
+  path: ./k8s/base
+  prune: true
+  serviceAccountName: proengineops
+  targetNamespace: proengineops
+  sourceRef:
+    kind: GitRepository
+    name: proengineops-deploy
+  healthChecks:
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: proengineops-frontend
+    namespace: proengineops
+  - apiVersion: apps/v1
+    kind: Deployment
+    name: proengineops-api
+    namespace: proengineops
+  timeout: 10m

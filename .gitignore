@@ -1,0 +1,68 @@
+# Flux System Generated Files
+.flux/
+flux-system/
+
+# Kubernetes Secrets
+*secret*.yaml
+*secret*.yml
+secrets/
+*.enc
+*.age
+
+# Sensitive Data
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+kubeconfig
+kubeconfig.*
+.kube/
+
+# Terraform State (if using)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Environment Variables
+.env
+.env.*
+*.env
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# Helm
+charts/*.tgz
+.helm/
+
+# Kustomize
+kustomization.yaml.bak
+
+# OS Files
+Thumbs.db
+.AppleDouble
+.LSOverride
+._*
+
+# Build Artifacts
+dist/
+build/
+*.zip
+*.tar.gz

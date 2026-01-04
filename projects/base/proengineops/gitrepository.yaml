@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: proengineops-deploy
+  namespace: proengineops
+spec:
+  interval: 1m
+  url: https://github.com/Oghenesuvwe-dev/proengineops-deploy
+  ref:
+    branch: main

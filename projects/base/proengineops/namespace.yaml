@@ -1,0 +1,47 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: proengineops
+  labels:
+    tenant: proengineops
+    app: real-estate-platform
+    toolkit.fluxcd.io/tenant: proengineops
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: proengineops
+  namespace: proengineops
+  labels:
+    tenant: proengineops
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: proengineops-role
+  namespace: proengineops
+rules:
+- apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+  resources: ["*"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: proengineops-binding
+  namespace: proengineops
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: proengineops-role
+subjects:
+- kind: ServiceAccount
+  name: proengineops
+  namespace: proengineops
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: gotk:proengineops:reconciler
